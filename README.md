@@ -68,3 +68,6 @@ terraform plan -out=tfplan
 | Rotation of the secret header and the database secret | Limits damage if a secret leaks | Rotation automation |
 | RDS deletion protection and a final snapshot | Protects against accidental data loss | `terraform destroy` needs extra steps |
 
+## What I learned
+
+(Add a few honest lines in your own words here.)
