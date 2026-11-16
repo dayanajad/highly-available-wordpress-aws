@@ -20,7 +20,7 @@ Traffic flow: Visitor → Route 53 → CloudFront (HTTPS) → Application Load B
 |---|---|
 | `network` | VPC, 2 public + 2 app + 2 database subnets, internet gateway, one NAT gateway and app route table per AZ |
 | `security` | 3 security groups (ALB, app, database) and 3 network ACLs |
-| `database` | Encrypted Multi-AZ RDS MySQL 8.0, DB subnet group, RDS-managed password in Secrets Manager |
+| `database` | Encrypted Multi-AZ RDS MySQL 8.4, DB subnet group, RDS-managed password in Secrets Manager |
 | `iam` | EC2 role that can read only two secrets, plus Session Manager access, and the instance profile |
 | `certificates` | Two ACM certificates with DNS validation (CloudFront's must live in us-east-1) |
 | `compute` | ALB with HTTPS listener, launch template, Auto Scaling group (1 to 4), CPU alarms and scaling policies |
