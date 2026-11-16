@@ -1,6 +1,6 @@
 #!/bin/bash
 # First-boot bootstrap (runs as root).
-set -euxo pipefail
+set -euo pipefail
 
 dnf install -y httpd php-fpm php-mysqlnd php-gd php-xml php-mbstring php-intl jq tar
 
