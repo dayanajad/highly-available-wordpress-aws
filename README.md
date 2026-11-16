@@ -58,8 +58,7 @@ terraform plan -out=tfplan
 |---|---|---|
 | ALB in private subnets, reached by CloudFront through VPC origins | No public path to the ALB at all; the secret header becomes optional | Newer feature, more moving parts |
 | End-to-end TLS (HTTPS from ALB to instances) | Encrypts the last hop too | Certificates on every instance |
-| Surge-style instance refresh (`min_healthy_percentage = 100` with a higher `max_healthy_percentage`) | Replacing a single server does not take the site down | A second server runs for a few minutes per refresh; exact percentages need testing |
-| Shared storage for uploads (EFS, or S3 offload) | Uploads and plugins are visible on every server | Extra cost and a plugin or mount to manage |
+| Shared storage for uploads (EFS, or S3 offload) | Uploads and plugins are visible on every server (needed now that two servers run) | Extra cost and a plugin or mount to manage |
 | Complete the WordPress installer automatically (WP-CLI) | Closes the window where the first visitor could create the admin account | More boot-script logic |
 | Pre-built image (Packer or EC2 Image Builder) | Faster, repeatable scale-out | An image pipeline to maintain |
 | AWS WAF on CloudFront | Blocks common web attacks at the edge | Monthly cost and rule tuning |
