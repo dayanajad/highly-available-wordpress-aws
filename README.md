@@ -70,4 +70,8 @@ terraform plan -out=tfplan
 
 ## What I learned
 
-(Add a few honest lines in your own words here.)
+I designed and built this project with AI assistance. It went through several rounds of changes, and each one meant weighing trade-offs: cost against availability, simplicity against security, and what to build now against what to list as a future improvement. Examples are the second certificate so CloudFront can reach the load balancer over HTTPS, the shared WordPress keys so logins work on every server, and keeping the secrets out of the code.
+
+After finishing, I reviewed my own design and found problems I had missed: RDS rotates its managed password every seven days but the servers only read it at boot, the boot script traced secrets into the log, and the web tier started with a single server. I have fixed the logging and the server count. I am working through the rest: a dedicated application database user, a health check that does not depend on the database, and deletion protection.
+
+Next I want to deploy it once in a sandbox account and destroy it the same day, then add a Docker and GitHub Actions pipeline to my projects.
