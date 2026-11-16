@@ -23,7 +23,7 @@ Traffic flow: Visitor → Route 53 → CloudFront (HTTPS) → Application Load B
 | `database` | Encrypted Multi-AZ RDS MySQL 8.4, DB subnet group, RDS-managed password in Secrets Manager |
 | `iam` | EC2 role that can read only two secrets, plus Session Manager access, and the instance profile |
 | `certificates` | Two ACM certificates with DNS validation (CloudFront's must live in us-east-1) |
-| `compute` | ALB with HTTPS listener, launch template, Auto Scaling group (1 to 4), CPU alarms and scaling policies |
+| `compute` | ALB with HTTPS listener, launch template, Auto Scaling group (2 to 4), CPU alarms and scaling policies |
 | `cdn` | CloudFront distribution and the Route 53 records |
 
 The root module wires everything together. It also generates the shared secret header (CloudFront to ALB) and the WordPress keys and salts.

@@ -55,9 +55,9 @@ variable "instance_type" {
 }
 
 variable "asg_min_size" {
-  description = "Minimum number of WordPress servers (requirement: 1)."
+  description = "Minimum number of WordPress servers (2 or more, so one failure does not take the site down)."
   type        = number
-  default     = 1
+  default     = 2
 }
 
 variable "asg_max_size" {
@@ -69,7 +69,7 @@ variable "asg_max_size" {
 variable "asg_desired_capacity" {
   description = "Starting number of WordPress servers."
   type        = number
-  default     = 1
+  default     = 2
 }
 
 variable "scale_up_cpu_threshold" {
