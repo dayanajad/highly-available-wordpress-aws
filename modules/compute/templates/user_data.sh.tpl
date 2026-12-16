@@ -2,7 +2,7 @@
 # First-boot bootstrap (runs as root).
 set -euo pipefail
 
-dnf install -y httpd php-fpm php-mysqlnd php-gd php-xml php-mbstring php-intl jq tar
+dnf install -y httpd php-fpm php-cli php-mysqlnd php-gd php-xml php-mbstring php-intl jq tar
 
 # Read the database credentials from Secrets Manager (allowed by the instance's IAM role).
 SECRET=$(aws secretsmanager get-secret-value --region ${aws_region} \
