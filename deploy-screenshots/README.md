@@ -12,6 +12,7 @@ Account number, domain, usernames and ARNs are blacked out.
 - 06 `terraform apply` complete (launch template fix applied).
 - 07 WordPress front page served through CloudFront and the load balancer.
 - 08 WordPress admin dashboard.
+- 09 `terraform destroy` complete: 74 resources destroyed.
 
 ## 02-asg-failover (web tier, active-active)
 1. Before: site loads, two servers running.
